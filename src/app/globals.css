@@ -1,0 +1,1071 @@
+/*
+ * The look: an order form and its coloured copies. Flat sheets, one ink, one typeface (Archivo).
+ * Hisbuk's navy, white sign and heading font appear only inside .hisbuk.
+ */
+
+:root {
+  --ink: #141210;
+  --sheet: #fff;
+  --pad: clamp(20px, 3.6vw, 56px);
+  --bar: 56px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-sheet='ai'] {
+  --sheet: #ffd93d;
+}
+[data-sheet='full-stack'] {
+  --sheet: #ff9fc2;
+}
+[data-sheet='erp'] {
+  --sheet: #7edb9b;
+}
+[data-sheet='automation'] {
+  --sheet: #8cc8ff;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+html {
+  font-size: max(100%, 0.9vw); /* grows only on screens wider than about 1780px */
+  scrollbar-color: var(--ink) #fff;
+  scroll-padding-top: var(--bar);
+  -webkit-text-size-adjust: 100%;
+}
+html.smooth {
+  scroll-behavior: smooth; /* added by SmoothLinks.tsx */
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 400 1.125rem/1.5 var(--font-archivo), sans-serif;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-stretch: 125%;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+img,
+svg {
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 0.16em;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--ink);
+  color: var(--sheet);
+}
+
+/* First screen: the white top copy, with the coloured copies showing from under it */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(230px, 25vw, 440px);
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip;
+}
+.top-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(24px, 4vh, 44px);
+  padding: clamp(20px, 3.4vh, 40px) var(--pad) clamp(20px, 3.4vh, 36px);
+  background: #fff;
+  box-shadow: 10px 0 28px -14px rgb(20 18 16 / 0.45);
+}
+h1 {
+  margin-left: -0.05em;
+  font-size: min(16vw, 25.5vh, 21rem);
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+}
+h1 span {
+  display: block;
+}
+.pitch p {
+  max-width: 32em;
+  font-size: clamp(1.25rem, 1.75vw, 1.75rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(18px, 3vh, 28px);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 26px;
+  border: 2px solid var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.button.solid,
+.button:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.button.solid:hover {
+  background: #ffd93d;
+  color: var(--ink);
+}
+.worked-with {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px clamp(28px, 4vw, 64px);
+  align-items: center;
+  padding-top: clamp(16px, 2.6vh, 26px);
+  border-top: 2px solid var(--ink);
+}
+.worked-with h2 {
+  font-size: 1.125rem;
+  font-stretch: 100%;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.worked-with ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px clamp(32px, 5vw, 80px);
+}
+.worked-with a {
+  display: grid;
+  gap: 10px;
+  align-content: end;
+  height: 100%;
+  font-size: 1rem;
+  text-decoration: none;
+}
+.worked-with a:hover span {
+  text-decoration: underline;
+}
+.worked-with img {
+  width: auto;
+  height: clamp(52px, 8.4vh, 84px);
+}
+.worked-with li:nth-child(2) img {
+  height: clamp(42px, 6.4vh, 62px);
+  margin-block: clamp(5px, 1vh, 11px);
+}
+
+.tabs {
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+.tabs a {
+  position: relative;
+  display: grid;
+  align-content: end;
+  padding: 20px 24px 22px clamp(24px, 2.4vw, 36px);
+  background: var(--sheet);
+  text-decoration: none;
+  transition: transform 0.5s var(--ease);
+}
+/* The strip behind the tab fills the gap it leaves when it is pulled out */
+.tabs a::after {
+  content: '';
+  position: absolute;
+  inset: 0 -28px 0 100%;
+  background: inherit;
+}
+.tabs a:hover,
+.tabs a:focus-visible {
+  z-index: 2;
+  transform: translateX(-24px);
+}
+.tabs span::first-letter {
+  text-transform: uppercase;
+}
+.tabs strong {
+  font-size: clamp(1.6rem, 2.5vw, 2.6rem);
+  font-stretch: 125%;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.arrow {
+  position: absolute;
+  top: 22px;
+  left: clamp(22px, 2.3vw, 34px);
+  width: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  transition: transform 0.5s var(--ease);
+}
+.tabs a:hover .arrow {
+  transform: translateY(6px);
+}
+
+/* What is left of the white copy: a strip that stays on top, torn along its lower edge */
+
+.bar {
+  position: sticky;
+  top: -1px; /* so rounding never leaves a line of the sheet above it */
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: calc(var(--bar) + 1px);
+  padding: 1px var(--pad) 0;
+  background: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.bar::after,
+.sheet::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 7px;
+  /* A row of half holes, and one solid pixel that overlaps the sheet so no gap shows */
+  background:
+    radial-gradient(circle at 50% var(--torn), #0000 4px, var(--sheet) 4.6px) 50% var(--torn) / 15px 6px repeat-x,
+    linear-gradient(var(--sheet), var(--sheet)) 0 calc(100% - var(--torn)) / 100% 1px no-repeat;
+}
+.bar::after {
+  --torn: 100%;
+  top: calc(100% - 1px);
+}
+.bar a {
+  text-decoration: none;
+}
+.bar > a:hover {
+  text-decoration: underline;
+}
+.bar-name {
+  margin-right: auto;
+  font-size: 1.125rem;
+  font-stretch: 125%;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+.bar nav {
+  display: flex;
+  align-self: stretch;
+}
+.bar nav a {
+  display: flex;
+  align-items: center;
+  padding-inline: 18px;
+  background: var(--sheet);
+  transition: padding 0.3s var(--ease);
+}
+.bar nav a:hover {
+  padding-inline: 24px;
+}
+
+/* The sheets. Each stays where it is while the next one slides over it. */
+
+.sheet {
+  position: relative;
+  overflow-x: clip;
+  min-height: 100vh;
+  padding: clamp(44px, 8vh, 96px) var(--pad) clamp(80px, 14vh, 160px);
+  background: var(--sheet);
+}
+.sheet::before {
+  --torn: 0%;
+  bottom: calc(100% - 1px);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Not before the fonts are in (SmoothLinks.tsx): they move the sheets by part of a pixel, and a held sheet
+       keeps its old drawing, so whatever is drawn later would sit a pixel off */
+    .smooth .sheet {
+      animation: stay linear both;
+      animation-timeline: view(0px); /* the default leaves out the bar's height, and the sheet would drift */
+      animation-range: exit 0% exit 100%;
+    }
+    /* Reached with the keyboard: let go, so the next sheet cannot cover the focused link */
+    .sheet:has(:focus-visible) {
+      animation: none;
+    }
+    @keyframes stay {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+  }
+}
+.sheet > h2 {
+  margin-left: -0.04em;
+  font-size: min(12.4vw, 14rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 5fr 4fr;
+  gap: 16px 56px;
+  margin-top: clamp(20px, 3.4vw, 48px);
+  font-size: clamp(1.25rem, 1.75vw, 1.65rem);
+  line-height: 1.35;
+}
+.tools {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 4fr 5fr 4fr;
+  gap: 16px 56px;
+  margin-top: clamp(48px, 7vw, 104px);
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+.project + .project {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.project h3 {
+  font-size: clamp(1.7rem, 2.7vw, 2.7rem);
+  line-height: 1.05;
+}
+.what p + p {
+  margin-top: 0.8em;
+}
+.what a {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 650;
+}
+.proof {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.result {
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-weight: 650;
+  line-height: 1.25;
+}
+.status {
+  justify-self: start;
+  padding: 2px 12px 3px;
+  border: 2px solid var(--ink);
+  font-weight: 650;
+}
+.project figure {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+figcaption {
+  margin-top: 20px;
+  font-size: 1rem;
+}
+
+/* AI: a letter becomes a record */
+
+.papers {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  align-items: start;
+  margin-top: 32px;
+}
+.letter,
+.record {
+  background: #fff;
+  box-shadow: 0 18px 40px -22px rgb(20 18 16 / 0.55);
+}
+.letter {
+  display: grid;
+  gap: 0.9em;
+  margin: 28px -28px 0 0;
+  padding: clamp(24px, 3.4vw, 52px) clamp(48px, 5vw, 80px) clamp(28px, 4vw, 60px) clamp(24px, 3.4vw, 52px);
+  font: 1.0625rem/1.75 Georgia, 'Times New Roman', serif;
+  transform: rotate(-1.4deg);
+}
+.letterhead {
+  padding-bottom: 0.7em;
+  border-bottom: 1px solid var(--ink);
+  font-size: 1.5rem;
+}
+.record {
+  position: relative;
+  padding: clamp(24px, 2.8vw, 44px);
+}
+.record-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.record dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 28px;
+  margin: 20px 0 24px;
+}
+.record dt {
+  opacity: 0.72;
+}
+.record dd {
+  font-weight: 600;
+}
+.record table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.record th {
+  padding: 8px 12px;
+  border-bottom: 2px solid var(--ink);
+  font-weight: 600;
+  text-align: left;
+}
+.record td {
+  padding: 12px;
+  background: var(--mark);
+  background-clip: padding-box;
+  border-bottom: 4px solid #0000;
+}
+.record tr > :nth-child(2) {
+  text-align: right;
+}
+.record tr > :nth-child(3) {
+  width: 6em;
+}
+mark {
+  padding: 0.12em 0.2em;
+  background: var(--mark);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+[data-field='1'] {
+  --mark: #ffc3d9;
+}
+[data-field='2'] {
+  --mark: #b4ecc5;
+}
+[data-field='3'] {
+  --mark: #bfe0ff;
+}
+[data-field='4'] {
+  --mark: #ffe77f;
+}
+.sign-off {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  font-weight: 600;
+}
+.sign-off svg {
+  width: 34px;
+  fill: none;
+  stroke: #0b6b45;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ERP: which document moves the order where */
+
+.orders ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 64px;
+  background: #fff;
+}
+.orders li {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 6px;
+  padding: clamp(20px, 2.2vw, 34px) clamp(16px, 1.8vw, 28px);
+}
+.orders li + li {
+  border-left: 2px solid #7edb9b;
+}
+.orders strong {
+  font-size: clamp(1.4rem, 2.1vw, 2.1rem);
+  font-stretch: 112%;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.track {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-top: 18px;
+}
+.track i {
+  height: 12px;
+  border: 2px solid var(--ink);
+}
+.track [data-done='true'] {
+  background: var(--ink);
+}
+/* The order itself: as large as a stage, so it can move from one to the next */
+.order {
+  position: absolute;
+  inset: 0;
+}
+.order b {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: 3px 16px 4px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+/* Full stack: the Hisbuk counter. Hisbuk's own colours and heading font start here. */
+
+.hisbuk {
+  --navy: #0b3b8c;
+  margin: clamp(48px, 6vw, 88px) calc(-1 * var(--pad)) 0;
+}
+.sign {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px clamp(28px, 4vw, 64px);
+  align-items: center;
+  margin-inline: var(--pad);
+  padding: clamp(22px, 2.3vw, 34px) clamp(22px, 3vw, 44px);
+  border-radius: 20px;
+  background: #fff;
+  color: #0d1b36;
+}
+.hisbuk-logo {
+  width: clamp(190px, 21vw, 320px);
+}
+.sign h3 {
+  font-family: var(--font-bricolage), sans-serif;
+  font-size: clamp(1.7rem, 3.7vw, 3.6rem);
+  font-stretch: 100%;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.sign p {
+  margin-top: 14px;
+  color: #4f5d75;
+  font-size: 1rem;
+}
+
+.counter {
+  --wall: clamp(280px, 25.6vw, 560px);
+  position: relative;
+  background: linear-gradient(var(--navy), var(--navy)) bottom / 100% calc(100% - var(--wall) + 1px) no-repeat;
+  color: #fff;
+}
+/* The counter top, seen from above. Same numbers as VIEW, FLOOR and TOP_DEPTH in counterScene.ts */
+.counter::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--wall);
+  background: linear-gradient(to top, var(--navy) 4.6%, #dfe9f8 4.6% 34.9%, #0000 34.9%);
+}
+.counter canvas {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--wall);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.counter[data-live='true'] canvas {
+  opacity: 1;
+}
+.counter[data-live='true'] .spot img {
+  opacity: 0;
+}
+.counter ul {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
+  padding: 0 calc(var(--pad) - 14px) clamp(32px, 4vw, 56px);
+}
+.counter li {
+  min-width: 0;
+  padding-inline: 14px;
+}
+.spot {
+  display: grid;
+  justify-content: center;
+  height: var(--wall);
+}
+.spot img {
+  width: auto;
+  height: var(--wall);
+  max-width: none;
+  transition: opacity 0.4s;
+}
+.counter h4 {
+  margin-top: 14px;
+  font-family: var(--font-bricolage), sans-serif;
+  font-size: clamp(1.25rem, 1.6vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.counter li p {
+  margin-top: 8px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.demo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 0 24px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 0.25s var(--ease);
+}
+.demo:hover {
+  background: #cfe3fb;
+}
+.counter :focus-visible {
+  outline-color: #fff;
+}
+
+/* The last white sheet */
+
+.place {
+  margin-top: clamp(20px, 3.4vw, 48px);
+  font-size: clamp(1.25rem, 1.75vw, 1.65rem);
+}
+.mail {
+  display: inline-block;
+  margin-top: clamp(12px, 1.6vw, 24px);
+  font-size: min(8.4vw, 5.4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.14em;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 36px;
+  margin-top: 28px;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+.background {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 56px;
+  margin-top: clamp(64px, 9vw, 136px);
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+.background h3 {
+  margin-bottom: 14px;
+  font-size: 1.6rem;
+}
+.background p + p {
+  margin-top: 4px;
+}
+.entry + .entry {
+  margin-top: 24px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 1080px) {
+  .project {
+    grid-template-columns: 1fr 1fr;
+  }
+  .project h3 {
+    grid-column: 1 / -1;
+  }
+  /* The products become a row to swipe; the objects follow (counterScene.ts) */
+  .counter {
+    --wall: clamp(230px, 76vw, 330px);
+  }
+  .counter ul {
+    display: flex;
+    overflow-x: auto;
+    padding-inline: 0;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: #7fa3dd #0b3b8c;
+    scrollbar-width: thin;
+  }
+  .counter li {
+    flex: 0 0 min(80vw, 380px);
+    padding-inline: 20px;
+    scroll-snap-align: center;
+  }
+}
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+  h1 {
+    font-size: min(21vw, 24vh);
+  }
+  .top-copy {
+    box-shadow: 0 10px 24px -14px rgb(20 18 16 / 0.45);
+  }
+  .button {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding-inline: 14px;
+  }
+  .worked-with {
+    grid-template-columns: 1fr;
+  }
+  .worked-with ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .worked-with img {
+    height: 60px;
+  }
+  .worked-with li:nth-child(2) img {
+    height: 38px;
+    margin-block: 11px;
+  }
+  .tabs a {
+    grid-template-columns: auto 1fr 24px;
+    gap: 16px;
+    align-items: center;
+    align-content: center;
+    min-height: 62px;
+    padding: 10px var(--pad);
+  }
+  .tabs a:hover,
+  .tabs a:focus-visible {
+    transform: none;
+  }
+  .tabs strong {
+    font-size: 1.5rem;
+  }
+  .tabs span {
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: right;
+  }
+  .arrow {
+    position: static;
+    width: 24px;
+  }
+  .bar nav {
+    display: none;
+  }
+  .intro,
+  .project,
+  .papers,
+  .sign,
+  .background {
+    grid-template-columns: 1fr;
+  }
+  .letter {
+    margin: 0 0 -20px;
+    padding: 28px 22px 52px;
+  }
+  .record {
+    padding: 24px 16px;
+  }
+  .record td,
+  .record th {
+    padding-inline: 8px;
+  }
+  .orders ol {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
+    margin-top: 32px;
+  }
+  .order b {
+    top: calc(50% - 1em);
+    right: 0;
+    bottom: auto;
+    left: auto;
+  }
+  .orders li + li {
+    border: 0;
+    border-top: 2px solid #7edb9b;
+  }
+}
+
+/*
+ * Motion. Everything above is the finished page; these only say where each part comes from, so a
+ * browser that skips them shows the page complete.
+ */
+
+.tabs a:nth-child(2),
+[data-field='2'],
+.orders li:nth-child(2) {
+  --n: 1;
+}
+.tabs a:nth-child(3),
+[data-field='3'],
+.orders li:nth-child(3) {
+  --n: 2;
+}
+.tabs a:nth-child(4),
+[data-field='4'],
+.orders li:nth-child(4) {
+  --n: 3;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Opening: the name comes in, and the coloured copies are pulled out from under the white one */
+  h1 span {
+    animation: come-in 0.9s var(--ease) backwards;
+  }
+  h1 span + span {
+    animation-delay: 0.1s;
+  }
+  .tabs a {
+    animation: pull-out 0.8s calc(0.2s + var(--n, 0) * 0.08s) var(--ease) backwards;
+  }
+  @keyframes come-in {
+    from {
+      transform: translateX(calc(-100% - var(--pad)));
+    }
+  }
+  @keyframes pull-out {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+
+  @media (max-width: 820px) {
+    /* Below the white copy they fan out downwards */
+    .tabs a {
+      animation-name: fan-out;
+      animation-delay: 0.2s;
+    }
+  }
+  @keyframes fan-out {
+    from {
+      transform: translateY(calc((var(--n, 0) + 1) * -100%));
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* The letter: a detail is marked, then its row leaves the words and lands in the record */
+    .papers {
+      --start: 17%;
+      --step: 4.5%;
+      view-timeline: --papers;
+    }
+    @media (max-width: 820px) {
+      /* The record is below the letter: wait until both show */
+      .papers {
+        --start: 28%;
+        --step: 4%;
+      }
+    }
+    .letter mark {
+      background: linear-gradient(var(--mark) 0 0) 0 / 100% 100% no-repeat;
+      animation: mark linear both;
+      animation-timeline: --papers;
+      animation-range: cover calc(var(--start) + var(--n, 0) * var(--step))
+        cover calc(var(--start) + (var(--n, 0) + 1) * var(--step));
+    }
+    .record [data-field] {
+      transform-origin: 0 0;
+      animation: file cubic-bezier(0.5, 0, 0.2, 1) both;
+      animation-timeline: --papers;
+      animation-range: cover calc(var(--start) + (var(--n, 0) + 0.8) * var(--step))
+        cover calc(var(--start) + (var(--n, 0) + 2.8) * var(--step));
+    }
+    .record mark {
+      display: inline-block; /* only a box can move; this line height keeps it as tall as before */
+      line-height: 1.1;
+    }
+    .sign-off path {
+      stroke-dasharray: 1 1.1;
+      animation: sign linear both;
+      animation-timeline: --papers;
+      animation-range: cover calc(var(--start) + 6 * var(--step)) cover calc(var(--start) + 8 * var(--step));
+    }
+    @keyframes mark {
+      from {
+        background-size: 0 100%;
+      }
+    }
+    @keyframes file {
+      from {
+        opacity: 0;
+        transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(-1.4deg) scale(var(--size, 1));
+      }
+      12% {
+        opacity: 1;
+      }
+    }
+    @keyframes sign {
+      from {
+        stroke-dashoffset: 1.05;
+      }
+    }
+
+    /* The order: moves on when a document is submitted, and the white of the form follows it */
+    .orders ol {
+      --hops: linear(0, 0.333 24%, 0.333 38%, 0.667 62%, 0.667 76%, 1);
+      view-timeline: --orders;
+      background: linear-gradient(#fff 0 0) 0 0 / 100% 100% no-repeat;
+      animation: strip var(--hops) both;
+      animation-timeline: --orders;
+      animation-range: cover 22% cover 52%;
+    }
+    .orders li {
+      box-shadow: inset 0 0 0 2px #fff;
+    }
+    .order {
+      animation: hop var(--hops) both;
+      animation-timeline: --orders;
+      animation-range: cover 22% cover 52%;
+    }
+    .track [data-done='true']:has(+ [data-done='false']) {
+      background: linear-gradient(var(--ink) 0 0) 0 / 100% 100% no-repeat;
+      animation: mark linear both;
+      animation-timeline: --orders;
+      animation-range: cover calc(18% + var(--n, 0) * 10%) cover calc(24% + var(--n, 0) * 10%);
+    }
+    @keyframes strip {
+      from {
+        background-size: 25% 100%;
+      }
+    }
+    @keyframes hop {
+      from {
+        transform: translateX(-300%);
+      }
+    }
+    @media (max-width: 820px) {
+      /* The stages are stacked, so the order moves down */
+      .orders ol {
+        animation-name: strip-down;
+      }
+      .order {
+        animation-name: hop-down;
+      }
+    }
+    @keyframes strip-down {
+      from {
+        background-size: 100% 25%;
+      }
+    }
+    @keyframes hop-down {
+      from {
+        transform: translateY(-300%);
+      }
+    }
+  }
+}
+
+/* The counter holds still while the page scrolls, and the products pass one at a time */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) and (min-width: 1081px) and (min-height: 620px) {
+    .aisle {
+      height: calc(100svh - var(--bar) + 170vh);
+      view-timeline: --aisle;
+      view-timeline-inset: var(--bar) 0;
+    }
+    .counter {
+      --wall: calc(100svh - var(--bar) - 17rem);
+      --item: max(42vw, var(--wall));
+      position: sticky;
+      top: var(--bar);
+      height: calc(100svh - var(--bar));
+    }
+    .counter ul {
+      display: flex;
+      width: max-content;
+      padding: 0 calc(50% - var(--item) / 2);
+      animation: walk ease-in-out both;
+      animation-timeline: --aisle;
+      animation-range: contain;
+    }
+    .counter li {
+      flex: 0 0 var(--item);
+    }
+    .counter h4 {
+      margin-top: 24px;
+      font-size: clamp(2rem, 3vw, 3rem);
+    }
+    .counter li p {
+      max-width: 32em;
+      font-size: 1.25rem;
+      line-height: 1.45;
+    }
+    /* Five products, four steps */
+    @keyframes walk {
+      25% {
+        transform: translateX(calc(var(--item) * -1));
+      }
+      50% {
+        transform: translateX(calc(var(--item) * -2));
+      }
+      75% {
+        transform: translateX(calc(var(--item) * -3));
+      }
+      100% {
+        transform: translateX(calc(var(--item) * -4));
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.smooth {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+  }
+}

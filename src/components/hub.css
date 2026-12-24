@@ -1,0 +1,732 @@
+/* The Opportunity Hub keeps the look of the app it copies: slate header, pills, its own colour themes. */
+
+.hub {
+  --strong: color-mix(in srgb, var(--theme) 64%, #000); /* dark enough for white text in every theme */
+  --soft: color-mix(in srgb, var(--theme) 12%, #fff);
+  --line: #e2e8f0;
+  overflow: clip;
+  margin-top: 32px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 24px 60px -30px rgb(20 18 16 / 0.6);
+  color: #1e293b;
+  font: 400 0.875rem/1.45 'Segoe UI', system-ui, sans-serif;
+}
+.hub button,
+.hub input,
+.hub select,
+.hub textarea {
+  color: inherit;
+  font: inherit;
+}
+.hub button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.hub :focus-visible {
+  outline: 2px solid var(--strong);
+  outline-offset: 1px;
+}
+.hub-icon {
+  flex: none;
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Grid: dashboard */
+
+.hub-dash,
+.hub-head {
+  background: linear-gradient(135deg, #0f172a, #2d3748);
+  color: #cbd5e1;
+}
+.hub-dash {
+  padding: 24px clamp(16px, 2.4vw, 36px);
+}
+.hub-hello {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.hub-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.6fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+.hub-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #fff;
+  color: #475569;
+}
+.hub-stats dd {
+  color: #1e293b;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.hub-stats .hub-value dd {
+  color: var(--strong);
+  font-size: 1.9rem;
+}
+.hub-target {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  align-items: end;
+  margin-top: 16px;
+}
+.hub-target strong {
+  color: #fff;
+  font-size: 1.125rem;
+}
+.hub-target i {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(var(--theme) 0 0) 0 / var(--reached) 100% no-repeat rgb(255 255 255 / 0.2);
+  transition: background-size 0.8s var(--ease);
+}
+
+/* Grid: toolbar */
+
+.hub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  padding: 14px clamp(16px, 2.4vw, 36px);
+  border-bottom: 1px solid var(--line);
+}
+.hub-search {
+  display: flex;
+  flex: 0 1 340px;
+  gap: 10px;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #475569;
+}
+.hub-search:focus-within {
+  outline: 2px solid var(--strong);
+}
+.hub-search input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  border: 0;
+  outline: 0;
+  background: none;
+}
+.hub-search ::placeholder {
+  color: #475569;
+  opacity: 1;
+}
+.hub-switch {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 38px;
+  margin-right: auto;
+  cursor: pointer;
+}
+.hub-switch input {
+  width: 38px;
+  height: 22px;
+  margin: 0;
+  appearance: none;
+  border-radius: 11px;
+  background: radial-gradient(circle, #fff 7.5px, #0000 8px) -8px 0 / 38px 22px no-repeat #64748b;
+  cursor: pointer;
+  transition: background-position 0.2s, background-color 0.2s;
+}
+.hub-switch input:checked {
+  background-color: var(--strong);
+  background-position-x: 8px;
+}
+.hub .hub-button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.hub .hub-button:hover {
+  border-color: var(--strong);
+}
+.hub .hub-button[aria-pressed='true'] {
+  border-color: var(--strong);
+  background: var(--strong);
+  color: #fff;
+}
+.hub-themes {
+  display: flex;
+}
+.hub .hub-themes button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 38px;
+}
+.hub-themes button::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.hub-themes [aria-pressed='true']::before {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c);
+}
+
+/* Grid: table */
+
+.hub-scroll {
+  overflow-x: auto;
+  padding-bottom: 20px;
+  scrollbar-width: thin;
+}
+.hub table {
+  width: 100%;
+  border-spacing: 0;
+  white-space: nowrap;
+}
+.hub thead th {
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  background: #f1f5f9;
+  text-align: left;
+}
+.hub thead button {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 14px;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+}
+.hub thead button:hover,
+.hub [aria-sort] button {
+  color: var(--strong);
+}
+.hub [aria-sort='ascending'] button::after {
+  content: ' ↑';
+}
+.hub [aria-sort='descending'] button::after {
+  content: ' ↓';
+}
+.hub-group th {
+  padding: 16px 10px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.hub-group button {
+  position: sticky;
+  left: 10px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 28px;
+  color: var(--strong);
+  font-weight: 700;
+}
+.hub-group[data-group='Overdue'] button {
+  color: #b91c1c;
+}
+.hub-group span {
+  padding: 1px 9px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.75rem;
+}
+.hub-group .hub-icon {
+  transition: transform 0.2s;
+}
+.hub-group [aria-expanded='false'] .hub-icon {
+  transform: rotate(-90deg);
+}
+.hub td {
+  height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid #f1f5f9;
+  background: #fff;
+}
+.hub-row:hover td {
+  background: var(--soft);
+}
+.hub td[data-col='id'] {
+  color: #475569;
+}
+.hub [data-col='title'] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  box-shadow: 1px 0 var(--line);
+}
+.hub .hub-open {
+  min-height: 40px;
+  font-weight: 600;
+  text-align: left;
+}
+.hub-open:hover {
+  color: var(--strong);
+  text-decoration: underline;
+}
+.hub td input {
+  width: 9em; /* the least Firefox needs to show a whole date */
+  height: 32px;
+  margin-left: -9px; /* so the text lines up with the heading */
+  padding: 0 8px;
+  border: 1px solid #0000;
+  border-radius: 5px;
+  background: none;
+  font-variant-numeric: tabular-nums;
+}
+.hub td input:hover {
+  border-color: #cbd5e1;
+}
+.hub td input:focus {
+  border-color: var(--strong);
+  background: #fff;
+}
+.hub-pill {
+  position: relative;
+  display: inline-block;
+}
+.hub .hub-pill select {
+  padding: 4px 24px 4px 9px;
+  border: 0;
+  appearance: none;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--c) 17%, #fff);
+  box-shadow: inset 3px 0 var(--c);
+  color: color-mix(in srgb, var(--c) 45%, #0f172a);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hub .hub-pill option {
+  background: #fff;
+  color: #1e293b;
+}
+.hub-pill::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 5px);
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  border: solid color-mix(in srgb, var(--c) 45%, #0f172a);
+  border-width: 0 1.5px 1.5px 0;
+  pointer-events: none;
+  transform: rotate(45deg);
+}
+.hub-people {
+  display: inline-flex;
+}
+.hub-people > * + * {
+  margin-left: -7px;
+}
+.hub-avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+.hub .hub-heart {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #64748b;
+}
+.hub .hub-heart[aria-pressed='true'] {
+  color: #ef4444;
+}
+.hub-heart[aria-pressed='true'] .hub-icon {
+  fill: currentColor;
+}
+.hub-empty {
+  padding: 48px 20px;
+  text-align: center;
+}
+
+/* Form */
+
+.hub-head {
+  padding: 24px clamp(16px, 3vw, 44px) 72px;
+}
+.hub-actions,
+.hub-meta,
+.hub-viewers,
+.hub-viewer {
+  display: flex;
+  align-items: center;
+}
+.hub-actions {
+  gap: 10px;
+}
+.hub .hub-back {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 40px;
+  margin-right: auto;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.16);
+  color: #fff;
+}
+.hub .hub-back:hover {
+  background: rgb(255 255 255 / 0.28);
+}
+.hub .hub-save {
+  min-height: 40px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--strong);
+  font-weight: 700;
+}
+.hub .hub-save:hover {
+  background: var(--soft);
+}
+.hub-head :focus-visible {
+  outline-color: #fff;
+}
+.hub-saved {
+  min-width: 5.6em;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+}
+.hub-saved[data-state='Unsaved'] {
+  background: #b91c1c;
+}
+.hub-title {
+  margin-top: 22px;
+  color: #fff;
+  font-size: clamp(1.5rem, 2.7vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.hub-meta {
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+.hub .hub-meta .hub-heart {
+  color: #cbd5e1;
+}
+.hub .hub-meta .hub-heart[aria-pressed='true'] {
+  color: #f87171;
+}
+.hub-badge {
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--c) 68%, #000);
+  color: #fff;
+  font-weight: 600;
+}
+.hub-viewers {
+  gap: 8px;
+  min-height: 32px;
+  margin-top: 10px;
+}
+.hub-viewer {
+  gap: 7px;
+  margin-left: 4px;
+  padding: 2px 12px 2px 3px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.15);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 60%, #fff);
+  color: #fff;
+  font-weight: 600;
+}
+.hub-viewer .hub-avatar {
+  border: 0;
+}
+.hub-viewer i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c4b5fd;
+}
+.hub-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  gap: 24px clamp(20px, 3vw, 44px);
+  margin-top: -48px;
+  padding: 0 clamp(16px, 3vw, 44px) 32px;
+}
+.hub-fields,
+.hub-activity {
+  padding: 18px clamp(14px, 2vw, 28px) 24px;
+  border-radius: 12px;
+  background: #fafbfc;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.12), 0 12px 28px -16px rgb(15 23 42 / 0.35);
+}
+.hub-section {
+  margin-bottom: 10px;
+  color: var(--strong);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.hub-field {
+  display: grid;
+  grid-template-columns: minmax(130px, 190px) minmax(0, 1fr);
+  gap: 4px 20px;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 8px;
+  outline: 2px solid #0000;
+  transition: outline-color 0.2s;
+}
+.hub-field[data-live='true'] {
+  outline-color: var(--c);
+}
+.hub-field label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 26px;
+  color: #475569;
+  font-weight: 600;
+}
+.hub-field label .hub-avatar {
+  width: 22px;
+  height: 22px;
+}
+.hub-field > input,
+.hub-field > select,
+.hub-field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+.hub-field textarea {
+  display: block;
+  resize: vertical;
+}
+.hub .hub-field .hub-pill {
+  justify-self: start;
+}
+.hub .hub-field .hub-pill select {
+  min-height: 34px;
+}
+.hub-note {
+  grid-column: 2;
+  color: #6d28d9;
+  font-weight: 600;
+}
+.hub-activity {
+  align-self: start;
+}
+.hub-comment {
+  display: flex;
+  gap: 10px;
+}
+.hub-comment p {
+  padding: 9px 13px;
+  border-radius: 0 14px 14px;
+  background: #eef2f7;
+}
+.hub-comment strong {
+  display: block;
+}
+.hub-event {
+  margin-top: 10px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  background: color-mix(in srgb, #7c3aed 9%, #fff);
+}
+.hub-hint {
+  margin-top: 14px;
+  color: #475569;
+}
+
+@media (max-width: 1080px) {
+  .hub-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* On a phone each row is a card, as in the app */
+@media (max-width: 820px) {
+  .hub input,
+  .hub .hub-field select,
+  .hub textarea {
+    font-size: 1rem; /* smaller text makes iPhones zoom in on focus */
+  }
+  .hub-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .hub-stats div {
+    padding: 12px;
+  }
+  .hub-value {
+    grid-column: 1 / -1;
+  }
+  .hub-search {
+    flex: 1 0 100%;
+  }
+  .hub-scroll {
+    padding-inline: 12px;
+  }
+  .hub table,
+  .hub tbody,
+  .hub-group,
+  .hub-group th {
+    display: block;
+  }
+  .hub thead,
+  .hub td[data-col='id'],
+  .hub td[data-col='status'],
+  .hub td[data-col='people'] {
+    display: none;
+  }
+  .hub .hub-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    margin-top: 10px;
+    padding: 8px 8px 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    white-space: normal;
+  }
+  .hub .hub-row td {
+    height: auto;
+    padding: 3px 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .hub td[data-col='title'] {
+    position: static;
+    grid-row: 1;
+  }
+  .hub td[data-col='liked'] {
+    grid-area: 1 / 2;
+  }
+  .hub td[data-col='customer'] {
+    grid-row: 2;
+  }
+  .hub td[data-col='value'] {
+    grid-area: 2 / 2;
+  }
+  .hub td[data-col='stage'] {
+    grid-row: 3;
+  }
+  .hub td[data-col='due'] {
+    grid-area: 3 / 2;
+  }
+  .hub td[data-col='liked'] {
+    justify-self: end;
+  }
+  .hub td input {
+    width: 9.6em;
+    margin-left: 0;
+  }
+  .hub .hub-pill select {
+    min-height: 36px;
+  }
+  .hub-actions {
+    flex-wrap: wrap;
+  }
+  .hub-field {
+    grid-template-columns: 1fr;
+  }
+  .hub-note {
+    grid-column: 1;
+  }
+}
+
+/* The narrowest phones: the due date takes a line of its own */
+@media (max-width: 380px) {
+  .hub .hub-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .hub td[data-col='value'] input {
+    width: 6em;
+  }
+  .hub td[data-col='due'] {
+    grid-area: 4 / 1 / auto / -1;
+  }
+  .hub td[data-col='due'] input {
+    margin-left: -9px;
+  }
+  .hub-actions .hub-saved {
+    order: 1;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hub-form {
+    animation: hub-in 0.45s var(--ease);
+  }
+  .hub-event,
+  .hub-viewer {
+    animation: hub-rise 0.4s var(--ease);
+  }
+  .hub-field[data-landed='true'] {
+    animation: hub-land 1.6s ease-out;
+  }
+  .hub-viewer i {
+    animation: hub-pulse 1s ease-in-out infinite;
+  }
+  @keyframes hub-in {
+    from {
+      transform: translateX(6%);
+      opacity: 0;
+    }
+  }
+  @keyframes hub-rise {
+    from {
+      transform: translateY(8px);
+      opacity: 0;
+    }
+  }
+  @keyframes hub-land {
+    from {
+      background: color-mix(in srgb, var(--c) 30%, #fff);
+    }
+  }
+  @keyframes hub-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}

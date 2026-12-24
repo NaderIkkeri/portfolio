@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.impeccable/
+# the site uses the copy in public/
+/Nader_Ahmed.pdf
